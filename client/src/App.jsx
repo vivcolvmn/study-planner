@@ -10,6 +10,9 @@ import PlansPage from './pages/PlansPage.jsx';
 import SubjectsPage from './pages/SubjectsPage.jsx';
 import ProgressPage from './pages/ProgressPage.jsx';
 import SchedulePage from './pages/SchedulePage.jsx';
+import AIPlanPage from './pages/AIPlanPage.jsx';
+import PracticePage from './pages/PracticePage.jsx';
+import SuggestionsPage from './pages/SuggestionsPage.jsx';
 
 export default function App() {
   return (
@@ -26,6 +29,9 @@ export default function App() {
             <Route path="availability" element={<AvailabilityPage />} />
             <Route path="schedule" element={<SchedulePage />} />
             <Route path="progress" element={<ProgressPage />} />
+            <Route path="ai-plan" element={<AIPlanPage />} />
+            <Route path="practice" element={<PracticePage />} />
+            <Route path="suggestions" element={<SuggestionsPage />} />
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

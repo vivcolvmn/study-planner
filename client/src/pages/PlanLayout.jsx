@@ -13,6 +13,9 @@ const TABS = [
   { path: 'availability', label: 'Availability' },
   { path: 'schedule', label: 'Schedule' },
   { path: 'progress', label: 'Progress' },
+  { path: 'ai-plan', label: 'AI plan' },
+  { path: 'practice', label: 'Practice' },
+  { path: 'suggestions', label: 'Suggestions' },
 ];
 
 // Loads one plan and wraps its pages. Child pages read { plan, reload } from the outlet context.
