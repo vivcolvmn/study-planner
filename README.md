@@ -25,7 +25,7 @@ PostgreSQL (Neon in production), Express 5, React (Vite), Node 22. Plain JavaScr
 
 ## Project structure
 
-
+```
 study-planner/
 ├── client/                  React app
 │   └── src/
@@ -48,7 +48,7 @@ study-planner/
 ├── docs/                    architecture.md, ai.md
 ├── package.json             build and start commands used by Render
 └── render.yaml              optional Render settings
-
+```
 
 ## Getting started (local)
 
