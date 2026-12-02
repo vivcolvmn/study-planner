@@ -54,7 +54,7 @@ study-planner/
 
 **Prerequisites:** Node.js 22 or newer, PostgreSQL 16 or newer, git.
 
-bash
+```bash
 git clone https://github.com/vivcolvmn/study-planner.git
 cd study-planner
 
@@ -72,25 +72,25 @@ npm run dev                 # API on http://localhost:3001
 cd client
 npm install
 npm run dev                 # app on http://localhost:5173
-
+```
 
 In development, Vite forwards `/api` requests to the API (`client/vite.config.js`), so the browser only talks to one origin.
 
 **Minimum `.env`:**
-
+```
 DATABASE_URL=postgresql://localhost:5432/study_planner
 JWT_SECRET=<output of: openssl rand -hex 32>
 AI_PROVIDER=fake
-
+```
 `AI_PROVIDER=fake` lets you try every AI screen without a key, using a built-in generator labelled as a demo. For real AI, set `AI_PROVIDER=gemini` and `GEMINI_API_KEY` (a free key from Google AI Studio), then run `npm run ai:check` in `server/` to test it.
 
 **Tests:** `cd server && npm test` runs 43 unit tests. They cover the domain classes, validation and the AI pipeline using the mock provider, and need no database or network.
 
 **Production mode locally** (one process serves the API and the built app):
-bash
+```bash
 cd client && npm run build
 cd ../server && SERVE_CLIENT=true npm start      # http://localhost:3001
-
+```
 
 ### Environment variables (`server/.env`)
 

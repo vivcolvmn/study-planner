@@ -4,7 +4,7 @@
 
 One Express server exposes a JSON API under `/api` and, in production, also serves the built React app. PostgreSQL stores everything. The AI is a separate service reached only from the server.
 
-mermaid
+```mermaid
 flowchart LR
   Browser["React app (Vite build)"] -->|"/api JSON, httpOnly cookie"| Routes
   subgraph Server["Express server (one Render web service)"]
@@ -15,7 +15,7 @@ flowchart LR
   end
   Repos --> DB[("PostgreSQL on Neon")]
   AI --> Gemini["Gemini API"]
-
+```
 
 ## Layers
 
@@ -59,7 +59,7 @@ The `Scheduler` is deterministic and works without AI.
 
 ## Data model
 
-mermaid
+```mermaid
 erDiagram
   users ||--o{ plans : owns
   plans ||--o{ subjects : has
@@ -78,7 +78,7 @@ erDiagram
   study_sessions }o--o{ resources : session_resources
   ai_generations |o--o{ study_sessions : produced
   users ||--o{ feedback : gives
-
+```
 
 Deleting a plan cascades to everything under it. Deleting an outcome only unlinks tasks and resources.
 
