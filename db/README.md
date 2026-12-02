@@ -17,3 +17,5 @@ Files:
 - `migrations/`: changes applied after the base schema, in filename order
 - `study_planner_dump.sql`: a `pg_dump` of a clean database holding the demo learner
 - `rebuild.sh`: drops and rebuilds a database from `schema.sql` and the migrations
+Note: `study_planner_dump.sql` was made with PostgreSQL 17. To restore it on an older version,
+first delete any `SET transaction_timeout` and `\restrict` lines from the file.

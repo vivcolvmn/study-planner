@@ -1,6 +1,7 @@
 import { addDays, daysBetween, toHHMM, weekStartOf } from './dates.js';
 import { Task } from './task.js';
 import { ProgressStatus } from './status.js';
+import { Subject } from './subject.js';
 
 const { IN_PROGRESS, COMPLETE } = ProgressStatus;
 
@@ -24,7 +25,8 @@ export class ProgressTracker {
     // Tasks with subtasks are counted through their subtasks, so work is never counted twice.
     this.#leaves = Task.leaves(tasks);
     this.#sessions = sessions;
-    this.#subjects = subjects;
+        // Accepts Subject objects or plain database rows, so every caller keeps working.
+    this.#subjects = subjects.map((s) => (s instanceof Subject ? s : Subject.fromRow(s)));
     this.#today = today;
     this.#nowMinutes = nowMinutes;
     this.#horizonEnd = addDays(today, upcomingDays);
@@ -81,7 +83,7 @@ export class ProgressTracker {
       priority: outcome.priority,
       targetDate: outcome.targetDate,
       ...summary,
-      overdue: outcome.targetDate !== null && outcome.targetDate < this.#today && open > 0,
+      overdue: outcome.isPastTarget(this.#today) && open > 0,
     };
   }
 
