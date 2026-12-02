@@ -1,0 +1,11 @@
+{
+  "name": "study-planner",
+  "private": true,
+  "description": "Study plan builder: PostgreSQL, Express, React, Node",
+  "scripts": {
+    "build": "npm --prefix client ci --include=dev && npm --prefix client run build && npm --prefix server ci",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test"
+  },
+  "engines": { "node": ">=22" }
+}
